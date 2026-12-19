@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange Travel Solutions – Spin &amp; Win</title>
+<meta name="description" content="Spin the wheel and win travel prizes from Orange Travel Solutions.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#123a7a;--or:#f5821f;--tl:#13a89e;--bg:#fff7ef;--card:#fff;--ink:#1d1d1d;--mut:#6b6b6b;--line:#f0dcc8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Poppins,sans-serif;line-height:1.05;margin:0 0 .3em}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{border:0;border-radius:999px;padding:14px 26px;min-height:48px;font-weight:600;cursor:pointer;background:var(--or);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.t{background:var(--tl)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.hide{display:none!important}
+.view{max-width:1240px;margin:auto;padding:24px 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* staff bar */
+.top{background:var(--or);color:#fff}
+.top .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.top b{font-size:14px;font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a,.tabs button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+
+/* venue */
+.venue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:85vh}
+.venue .logo{background:#fff;border-radius:24px;padding:20px;max-width:360px}
+.venue .logo img{width:100%;display:block}
+.venue h1{font-size:clamp(36px,6vw,64px);color:var(--or);margin-top:20px}
+.venue p{font-size:20px;color:var(--mut);max-width:34ch}
+.qrbox{background:#fff;border-radius:28px;padding:28px;text-align:center;border:6px solid var(--tl);justify-self:center;width:min(100%,440px)}
+.qrbox #qr{display:flex;justify-content:center}
+.qrbox #qr img,.qrbox #qr canvas{width:100%!important;height:auto!important;max-width:360px}
+.qrbox strong{display:block;font-family:"Baloo 2",Poppins,sans-serif;font-size:30px;margin-top:12px}
+.qrbox small{color:var(--mut);font-size:13px;display:block;word-break:break-all}
+.prizes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.prizes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+@media(max-width:760px){.venue{grid-template-columns:minmax(0,1fr)}}
+
+/* phone (poster theme) */
+html{background:linear-gradient(180deg,#d9ecfa 0%,#eef7fd 420px,#fbf7f1 100%);min-height:100%}body{background:transparent}
+.phone{max-width:440px;margin:auto;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(16,47,107,.16);overflow:hidden}
+.phead{background:#fff;padding:16px 16px 0;text-align:center}
+.phead img{height:76px}
+.steps{display:flex;justify-content:center;gap:6px;list-style:none;margin:12px 0 0;padding:0 16px 14px;border-bottom:1px solid #eef2f7}
+.steps li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#9aa6b8}
+.steps li b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;color:#9aa6b8;font-size:12px}
+.steps li+li::before{content:"";width:22px;height:2px;background:#e3e8ef;margin-right:4px}
+.steps li.on{color:var(--navy)}.steps li.on b{background:var(--or);color:#fff}
+.steps li.done b{background:var(--navy);color:#fff}
+.pbody{padding:20px 22px 26px}
+.hero{text-align:center;margin:4px 0 18px}
+.hero .t1{font:800 22px/1.1 Poppins,sans-serif;color:var(--navy);letter-spacing:.01em}
+.hero .rib{display:inline-block;margin:8px 0 6px;padding:6px 26px;background:var(--or);color:#fff;font:900 34px/1 Poppins,sans-serif;transform:skew(-8deg) rotate(-2deg);box-shadow:5px 5px 0 rgba(16,47,107,.18);clip-path:polygon(4% 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%,0 0)}
+.hero .t2{font:600 15px/1.3 Poppins,sans-serif;color:var(--navy)}.hero .t2 b{color:var(--or);font-size:19px;font-weight:800}
+.pbody h2{font:800 26px/1.15 Poppins,sans-serif;color:var(--navy)}
+.l{color:var(--mut);margin-top:0}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#334}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:14px;background:#fff;color:var(--ink);min-height:50px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(245,130,31,.15)}
+.btn{background:linear-gradient(180deg,#ff9a3c,#f37a12);box-shadow:0 8px 20px rgba(243,122,18,.3);font-weight:700;letter-spacing:.01em}
+.btn:active{transform:translateY(1px)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.err{color:#d93025;font-size:13px;min-height:1em;margin-top:6px}
+.plist{margin-top:20px;border-radius:18px;background:#f6f9fd;padding:12px 14px}
+.plist h4{margin:0 0 6px;font:700 13px Poppins,sans-serif;color:var(--navy)}
+.plist div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid #e9eef5;font-size:12.5px;color:var(--mut)}
+.plist div:first-of-type{border-top:0}
+.plist i{width:14px;height:14px;border-radius:4px;margin-top:3px}
+.plist b{display:block;color:var(--ink);font-size:13.5px}
+/* wheel */
+.wheelwrap{position:relative;width:100%;max-width:360px;margin:6px auto 18px}.wheelwrap::before{content:"";display:block;padding-top:100%}
+.rim{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe9a3,#f4b52a 45%,#c98a12 80%);box-shadow:0 14px 30px rgba(16,47,107,.25),inset 0 0 0 3px rgba(255,255,255,.35)}
+.bulb{position:absolute;width:3.4%;height:3.4%;border-radius:50%;background:radial-gradient(circle,#fffbe6 30%,#ffe27a 70%);box-shadow:0 0 8px 2px rgba(255,236,150,.9);transform:translate(-50%,-50%);animation:tw 1.2s infinite alternate}
+.bulb:nth-child(even){animation-delay:.6s}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+#wheel{position:absolute;top:7%;left:7%;width:86%;height:86%;border-radius:50%;transition:transform 5.2s cubic-bezier(.12,.72,.12,1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.pointer{position:absolute;top:-3%;left:44.5%;width:11%;height:12%;background:linear-gradient(180deg,#ff4a3d,#c8151b);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));z-index:3}
+.hub{position:absolute;top:40%;left:40%;right:40%;bottom:40%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b631 55%,#b97a0c);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 -3px 6px rgba(0,0,0,.15);display:grid;place-items:center;font:800 15px Poppins,sans-serif;color:#7a4a00;z-index:3}
+/* result */
+.win{border-radius:22px;padding:20px 18px;text-align:center;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(16,47,107,.18)}
+.win::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 80% 0,rgba(255,255,255,.25),transparent 55%);pointer-events:none}
+.win .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px}
+.win h3{font:800 25px/1.15 Poppins,sans-serif;margin:10px 0 8px}
+.win .cond{background:rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;font-weight:600;font-size:14px;margin:8px 0}
+.win small{display:block;font-size:12.5px;opacity:.95}
+.ig{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;border-radius:16px;padding:14px;min-height:50px;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);margin-top:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;margin-top:12px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--or)}
+fieldset{border:0;background:#f6f9fd;border-radius:18px;padding:6px 14px 14px;margin:18px 0 0}
+legend{font-weight:700;font-size:13px;color:var(--navy);padding:10px 0 0;float:left;width:100%}
+legend+*{clear:both}
+.ticket{position:relative;margin:14px 0;border-radius:20px;background:linear-gradient(135deg,var(--navy),#1f57b5);color:#fff;padding:20px 18px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:22px;height:22px;border-radius:50%;background:#fff}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .pz{font-weight:700;font-size:15px}
+.ticket hr{border:0;border-top:2px dashed rgba(255,255,255,.4);margin:14px 0}
+.code{font:800 30px/1 Poppins,sans-serif;letter-spacing:.08em;color:#ffd166}
+.terms{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:50;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+
+
+/* small phones and landscape */
+@media (max-width:360px){fieldset .row2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:380px){.view{padding:12px 8px 28px}.pbody{padding:16px 14px 22px}.hero .rib{font-size:30px;padding:6px 20px}.hero .t1{font-size:19px}.steps{gap:3px;padding:0 8px 12px}.steps li{font-size:11px}.steps li+li::before{width:12px}.row2{gap:8px}.win h3{font-size:22px}.code{font-size:26px}}
+@media (max-height:520px) and (orientation:landscape){.phead img{height:48px}.steps{margin-top:6px;padding-bottom:8px}.wheelwrap{max-width:calc(100vh - 120px);margin:4px auto 10px}#s2 h2{font-size:20px;margin:0}}
+/* admin */
+.adm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel h2{font-size:28px}
+.kpis{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
+.kpis div{flex:1 1 120px}
+.kpis b{display:block;font-family:"Baloo 2";font-size:40px;line-height:1;color:var(--or)}
+.kpis span{font-size:13px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--tl)}
+.bar.c i{background:var(--or)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.o{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:10px;align-items:center}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top hide" id="staffBar"><div class="in">
+  <b id="who">Staff</b>
+  <nav class="tabs">
+    <a href="#venue">Venue QR screen</a>
+    <a href="#admin">Admin</a>
+    <button id="logout">Log out</button>
+  </nav>
+</div></header>
+
+<section id="venue" class="view hide">
+  <div class="venue">
+    <div>
+      <div class="logo"><img src="logo.jpg" alt="Orange Travel Solutions, one stop travel needs"></div>
+      <h1>Scan. Spin. Win a trip.</h1>
+      <p>Every walk-in gets one spin. Prizes include free trips, a couple buffet dinner, ₹151 cash and package discounts.</p>
+      <div class="prizes" id="prizeChips"></div>
+    </div>
+    <div class="qrbox">
+      <div id="qr"></div>
+      <strong>Scan with your phone camera</strong>
+      <small id="qrUrl"></small>
+    </div>
+  </div>
+</section>
+
+<section id="phone" class="view hide">
+  <div class="phone">
+    <div class="phead"><img src="logo.jpg" alt="Orange Travel Solutions">
+      <ol class="steps" id="steps"><li data-s="1"><b>1</b>Details</li><li data-s="2"><b>2</b>Spin</li><li data-s="3"><b>3</b>Claim</li></ol>
+    </div>
+    <div class="pbody">
+      <form id="s1" novalidate>
+        <div class="hero"><div class="t1">SPIN THE WHEEL &amp;</div><div class="rib">WIN BIG!</div><div class="t2">Your next adventure could be <b>FREE</b></div></div>
+        <p class="l" style="text-align:center;font-size:14px">Enter your details to unlock your spin.</p>
+        <label for="nm">Full name</label>
+        <input id="nm" autocomplete="name">
+        <label for="mb">Mobile number</label>
+        <input id="mb" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile">
+        <div class="err" id="e1"></div>
+        <button class="btn" style="width:100%;margin-top:10px" type="submit">Click here to spin 🎡</button>
+      </form>
+
+      <div id="s2" class="hide" style="text-align:center">
+        <h2 id="hi">Good luck!</h2>
+        <div class="wheelwrap">
+          <div class="rim" id="rim"></div>
+          <div class="pointer"></div>
+          <canvas id="wheel" width="720" height="720"></canvas>
+          <div class="hub">SPIN</div>
+        </div>
+        <button class="btn" id="spinBtn" style="width:100%">Spin the wheel</button>
+        <div class="err" id="e2"></div>
+      </div>
+
+      <form id="s3" class="hide" novalidate>
+        <div class="win" id="winCard"></div>
+        <h3 style="font-size:22px">Claim your prize</h3>
+        <p class="l" style="font-size:14px">Fill in these details. Our team will reach you on WhatsApp.</p>
+        <div class="row2">
+          <div><label for="fn">Name</label><input id="fn"></div>
+          <div><label for="fm">Mobile</label><input id="fm" inputmode="numeric" maxlength="10"></div>
+        </div>
+        <label for="wa">WhatsApp number</label>
+        <input id="wa" inputmode="numeric" maxlength="10">
+        <label for="em">Email (optional)</label>
+        <input id="em" type="email" autocomplete="email">
+        <div class="row2">
+          <div><label for="co">Company</label><input id="co"></div>
+          <div><label for="de">Designation</label><input id="de"></div>
+        </div>
+        <label for="ci">City</label>
+        <input id="ci">
+        <fieldset><legend>Your dream trip</legend>
+          <label for="tt">Trip type</label>
+          <select id="tt"><option>International</option><option>Domestic</option><option>Both / not sure</option></select>
+          <label for="ds">Where do you want to go?</label>
+          <input id="ds" list="dsl" placeholder="e.g. Dubai, Bali, Kashmir">
+          <datalist id="dsl"><option>Dubai</option><option>Thailand</option><option>Bali</option><option>Singapore</option><option>Maldives</option><option>Europe</option><option>Vietnam</option><option>Kashmir</option><option>Goa</option><option>Kerala</option><option>Andaman</option><option>Himachal</option><option>Rajasthan</option></datalist>
+          <div class="row2">
+            <div><label for="wh">When?</label>
+              <select id="wh"><option>Next 1 month</option><option>1–3 months</option><option>3–6 months</option><option>6+ months</option><option>Just exploring</option></select></div>
+            <div><label for="px">Travellers</label>
+              <select id="px"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5–8</option><option>9+</option></select></div>
+          </div>
+          <label for="bd">Budget per person</label>
+          <select id="bd"><option>Under ₹25,000</option><option>₹25,000–50,000</option><option>₹50,000–1,00,000</option><option>₹1,00,000+</option></select>
+        </fieldset>
+        <fieldset><legend>Refer a friend (optional)</legend>
+          <div class="row2">
+            <div><label for="rn">Friend's name</label><input id="rn"></div>
+            <div><label for="rm">Friend's mobile</label><input id="rm" inputmode="numeric" maxlength="10"></div>
+          </div>
+        </fieldset>
+        <a class="ig" id="igBtn" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow <span id="igH">us</span> on Instagram</a>
+        <label class="chk"><input type="checkbox" id="fol"> I have followed Orange Travel Solutions on Instagram</label>
+        <label class="chk"><input type="checkbox" id="cn"> I agree to be contacted on call / WhatsApp and accept the terms below</label>
+        <div class="err" id="e3"></div>
+        <button class="btn" style="width:100%;margin-top:12px" type="submit" id="claimBtn">Claim my prize</button>
+        <div class="terms" id="terms"></div>
+      </form>
+
+      <div id="s4" class="hide" style="text-align:center">
+        <h2>You're all set!</h2>
+        <p class="l">Show this code at the counter.</p>
+        <div class="ticket"><div class="pz" id="vprize"></div><hr><div style="font-size:12px;opacity:.8;margin-bottom:6px">VOUCHER CODE</div><div class="code" id="vcode"></div></div>
+        <p id="s4msg" style="font-size:14px;color:var(--mut)"></p>
+        <p class="l" style="font-size:13px">One spin per customer. Thank you for visiting Orange Travel Solutions!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gate" class="view hide">
+  <form class="phone" id="gateForm" style="padding:28px">
+    <h2 style="font-size:28px;color:var(--or)">Staff login</h2>
+    <label for="aem">Admin email</label>
+    <input id="aem" type="email" autocomplete="username">
+    <label for="apw">Password</label>
+    <input id="apw" type="password" autocomplete="current-password">
+    <div class="err" id="eg"></div>
+    <button class="btn" style="width:100%;margin-top:10px" type="submit">Log in</button>
+  </form>
+</section>
+
+<section id="admin" class="view hide">
+  <div class="adm">
+    <div class="panel">
+      <h2>Prize tracker <span class="note" id="live">· live</span></h2>
+      <div class="kpis">
+        <div><b id="kSp">0</b><span>Total spins</span></div>
+        <div><b id="kCa">0</b><span>₹151 cash winners</span></div>
+        <div><b id="kLd">0</b><span>Lucky draw entries</span></div>
+        <div><b id="kLe">0</b><span>Leads collected</span></div>
+      </div>
+      <div id="bars"></div>
+      <p class="note" id="cashRule"></p>
+      <div class="tools">
+        <button class="btn t" id="sim500">Test odds: 500 spins (nothing saved)</button>
+        <button class="btn ghost" id="unlockDev">Let this phone spin again</button>
+        <button class="btn ghost" id="reset">Reset spin counter</button>
+      </div>
+      <p class="note" id="simOut"></p>
+    </div>
+    <div class="panel">
+      <h2>Odds &amp; settings</h2>
+      <p class="note">₹151 cash is fixed at exactly 1 in every 25 spins across all phones. The weights below share the other 24.</p>
+      <div id="oddsBox"></div>
+      <p class="note" id="oddsPct"></p>
+      <label for="igUrl">Instagram profile link</label>
+      <input id="igUrl" placeholder="https://www.instagram.com/your_handle">
+      <label for="igHandle">Instagram handle shown on button</label>
+      <input id="igHandle" placeholder="@your_handle">
+      <div class="tools"><button class="btn" id="saveSet">Save settings</button></div>
+      <p class="note" id="setOut"></p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <h2>Leads</h2>
+    <div class="tools" style="margin:0 0 12px"><button class="btn" id="dlXlsx">Export Excel (.xlsx)</button><button class="btn t" id="dlCsv">Export CSV</button><span class="note" id="dlMsg" style="align-self:center"></span></div>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Name</th><th>Mobile</th><th>Prize</th><th>Company</th><th>Designation</th><th>Destination</th><th>Code</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

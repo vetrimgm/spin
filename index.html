@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange Travel Solutions – Spin &amp; Win</title>
+<meta name="description" content="Spin the wheel and win travel prizes from Orange Travel Solutions.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--or:#f5821f;--tl:#13a89e;--bg:#fff7ef;--card:#fff;--ink:#1d1d1d;--mut:#6b6b6b;--line:#f0dcc8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Poppins,sans-serif;line-height:1.05;margin:0 0 .3em}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{border:0;border-radius:999px;padding:14px 26px;min-height:48px;font-weight:600;cursor:pointer;background:var(--or);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.t{background:var(--tl)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.hide{display:none!important}
+.view{max-width:1240px;margin:auto;padding:24px 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* staff bar */
+.top{background:var(--or);color:#fff}
+.top .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.top b{font-size:14px;font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a,.tabs button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+
+/* venue */
+.venue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:85vh}
+.venue .logo{background:#fff;border-radius:24px;padding:20px;max-width:360px}
+.venue .logo img{width:100%;display:block}
+.venue h1{font-size:clamp(36px,6vw,64px);color:var(--or);margin-top:20px}
+.venue p{font-size:20px;color:var(--mut);max-width:34ch}
+.qrbox{background:#fff;border-radius:28px;padding:28px;text-align:center;border:6px solid var(--tl);justify-self:center;width:min(100%,440px)}
+.qrbox #qr{display:flex;justify-content:center}
+.qrbox #qr img,.qrbox #qr canvas{width:100%!important;height:auto!important;max-width:360px}
+.qrbox strong{display:block;font-family:"Baloo 2";font-size:30px;margin-top:12px}
+.qrbox small{color:var(--mut);font-size:13px;display:block;word-break:break-all}
+.prizes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.prizes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+@media(max-width:760px){.venue{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{max-width:430px;margin:auto;background:var(--card);border-radius:32px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(245,130,31,.18);overflow:hidden}
+.phead{background:#fff;padding:14px;text-align:center;border-bottom:4px solid var(--or)}
+.phead img{height:84px}
+.pbody{padding:22px 20px 26px}
+.pbody h2{font-size:32px;color:var(--or)}
+.l{color:var(--mut);margin-top:0}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.err{color:#d93025;font-size:13px;min-height:1em;margin-top:6px}
+.wheelwrap{position:relative;width:100%;max-width:360px;margin:8px auto 14px;aspect-ratio:1}
+#wheel{width:100%;height:100%;border-radius:50%;transition:transform 5.2s cubic-bezier(.12,.72,.12,1);box-shadow:0 0 0 8px var(--or),0 0 0 14px #fff,0 10px 30px rgba(0,0,0,.2)}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--tl);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));z-index:2}
+.hub{position:absolute;inset:39%;border-radius:50%;background:#fff;border:5px solid var(--tl);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;color:var(--or);font-size:18px;z-index:2}
+.win{border-radius:20px;padding:18px;text-align:center;color:#fff;background:var(--tl);margin-bottom:14px}
+.win.lucky{background:linear-gradient(135deg,var(--or),#ffb347)}
+.win h3{font-size:26px;margin:4px 0}
+.win small{display:block;font-size:13px}
+.ig{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;font-weight:600;border-radius:14px;padding:14px;min-height:48px;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);margin-top:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+fieldset{border:1.5px dashed var(--line);border-radius:14px;padding:4px 14px 14px;margin:16px 0 0}
+legend{font-weight:600;font-size:14px;color:var(--tl);padding:0 6px}
+.code{font-family:"Baloo 2";font-size:34px;letter-spacing:.06em;color:var(--or);background:var(--bg);border:2px dashed var(--or);border-radius:14px;padding:8px;margin:12px 0}
+.terms{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* admin */
+.adm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel h2{font-size:28px}
+.kpis{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
+.kpis div{flex:1 1 120px}
+.kpis b{display:block;font-family:"Baloo 2";font-size:40px;line-height:1;color:var(--or)}
+.kpis span{font-size:13px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--tl)}
+.bar.c i{background:var(--or)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.o{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:10px;align-items:center}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top hide" id="staffBar"><div class="in">
+  <b id="who">Staff</b>
+  <nav class="tabs">
+    <a href="#venue">Venue QR screen</a>
+    <a href="#admin">Admin</a>
+    <button id="logout">Log out</button>
+  </nav>
+</div></header>
+
+<section id="venue" class="view hide">
+  <div class="venue">
+    <div>
+      <div class="logo"><img src="logo.jpg" alt="Orange Travel Solutions, one stop travel needs"></div>
+      <h1>Scan. Spin. Win a trip.</h1>
+      <p>Every walk-in gets one spin. Prizes include free trips, a couple buffet dinner, ₹151 cash and package discounts.</p>
+      <div class="prizes" id="prizeChips"></div>
+    </div>
+    <div class="qrbox">
+      <div id="qr"></div>
+      <strong>Scan with your phone camera</strong>
+      <small id="qrUrl"></small>
+    </div>
+  </div>
+</section>
+
+<section id="phone" class="view hide">
+  <div class="phone">
+    <div class="phead"><img src="logo.jpg" alt="Orange Travel Solutions"></div>
+    <div class="pbody">
+      <form id="s1" novalidate>
+        <h2>Spin &amp; win!</h2>
+        <p class="l">Enter your details to unlock your spin.</p>
+        <label for="nm">Full name</label>
+        <input id="nm" autocomplete="name">
+        <label for="mb">Mobile number</label>
+        <input id="mb" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile">
+        <div class="err" id="e1"></div>
+        <button class="btn" style="width:100%;margin-top:10px" type="submit">Click here to spin 🎡</button>
+      </form>
+
+      <div id="s2" class="hide" style="text-align:center">
+        <h2 id="hi">Good luck!</h2>
+        <div class="wheelwrap">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="720" height="720"></canvas>
+          <div class="hub">SPIN</div>
+        </div>
+        <button class="btn" id="spinBtn" style="width:100%">Spin the wheel</button>
+        <div class="err" id="e2"></div>
+      </div>
+
+      <form id="s3" class="hide" novalidate>
+        <div class="win" id="winCard"></div>
+        <h3 style="font-size:22px">Claim your prize</h3>
+        <p class="l" style="font-size:14px">Fill in these details. Our team will reach you on WhatsApp.</p>
+        <div class="row2">
+          <div><label for="fn">Name</label><input id="fn"></div>
+          <div><label for="fm">Mobile</label><input id="fm" inputmode="numeric" maxlength="10"></div>
+        </div>
+        <label for="wa">WhatsApp number</label>
+        <input id="wa" inputmode="numeric" maxlength="10">
+        <label for="em">Email (optional)</label>
+        <input id="em" type="email" autocomplete="email">
+        <div class="row2">
+          <div><label for="co">Company</label><input id="co"></div>
+          <div><label for="de">Designation</label><input id="de"></div>
+        </div>
+        <label for="ci">City</label>
+        <input id="ci">
+        <fieldset><legend>Your dream trip</legend>
+          <label for="tt">Trip type</label>
+          <select id="tt"><option>International</option><option>Domestic</option><option>Both / not sure</option></select>
+          <label for="ds">Where do you want to go?</label>
+          <input id="ds" list="dsl" placeholder="e.g. Dubai, Bali, Kashmir">
+          <datalist id="dsl"><option>Dubai</option><option>Thailand</option><option>Bali</option><option>Singapore</option><option>Maldives</option><option>Europe</option><option>Vietnam</option><option>Kashmir</option><option>Goa</option><option>Kerala</option><option>Andaman</option><option>Himachal</option><option>Rajasthan</option></datalist>
+          <div class="row2">
+            <div><label for="wh">When?</label>
+              <select id="wh"><option>Next 1 month</option><option>1–3 months</option><option>3–6 months</option><option>6+ months</option><option>Just exploring</option></select></div>
+            <div><label for="px">Travellers</label>
+              <select id="px"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5–8</option><option>9+</option></select></div>
+          </div>
+          <label for="bd">Budget per person</label>
+          <select id="bd"><option>Under ₹25,000</option><option>₹25,000–50,000</option><option>₹50,000–1,00,000</option><option>₹1,00,000+</option></select>
+        </fieldset>
+        <fieldset><legend>Refer a friend (optional)</legend>
+          <div class="row2">
+            <div><label for="rn">Friend's name</label><input id="rn"></div>
+            <div><label for="rm">Friend's mobile</label><input id="rm" inputmode="numeric" maxlength="10"></div>
+          </div>
+        </fieldset>
+        <a class="ig" id="igBtn" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow <span id="igH">us</span> on Instagram</a>
+        <label class="chk"><input type="checkbox" id="fol"> I have followed Orange Travel Solutions on Instagram</label>
+        <label class="chk"><input type="checkbox" id="cn"> I agree to be contacted on call / WhatsApp and accept the terms below</label>
+        <div class="err" id="e3"></div>
+        <button class="btn" style="width:100%;margin-top:12px" type="submit" id="claimBtn">Claim my prize</button>
+        <div class="terms" id="terms"></div>
+      </form>
+
+      <div id="s4" class="hide" style="text-align:center">
+        <h2>You're in! 🎉</h2>
+        <p class="l">Show this code at the counter.</p>
+        <div class="code" id="vcode"></div>
+        <p id="s4msg" style="font-size:15px"></p>
+        <p class="l" style="font-size:13px">One spin per customer. Thank you for visiting Orange Travel Solutions!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gate" class="view hide">
+  <form class="phone" id="gateForm" style="padding:28px">
+    <h2 style="font-size:28px;color:var(--or)">Staff login</h2>
+    <label for="aem">Admin email</label>
+    <input id="aem" type="email" autocomplete="username">
+    <label for="apw">Password</label>
+    <input id="apw" type="password" autocomplete="current-password">
+    <div class="err" id="eg"></div>
+    <button class="btn" style="width:100%;margin-top:10px" type="submit">Log in</button>
+  </form>
+</section>
+
+<section id="admin" class="view hide">
+  <div class="adm">
+    <div class="panel">
+      <h2>Prize tracker <span class="note" id="live">· live</span></h2>
+      <div class="kpis">
+        <div><b id="kSp">0</b><span>Total spins</span></div>
+        <div><b id="kCa">0</b><span>₹151 cash winners</span></div>
+        <div><b id="kLd">0</b><span>Lucky draw entries</span></div>
+        <div><b id="kLe">0</b><span>Leads collected</span></div>
+      </div>
+      <div id="bars"></div>
+      <p class="note" id="cashRule"></p>
+      <div class="tools">
+        <button class="btn t" id="sim500">Test odds: 500 spins (nothing saved)</button>
+        <button class="btn ghost" id="unlockDev">Let this phone spin again</button>
+        <button class="btn ghost" id="reset">Reset spin counter</button>
+      </div>
+      <p class="note" id="simOut"></p>
+    </div>
+    <div class="panel">
+      <h2>Odds &amp; settings</h2>
+      <p class="note">₹151 cash is fixed at exactly 1 in every 25 spins across all phones. The weights below share the other 24.</p>
+      <div id="oddsBox"></div>
+      <p class="note" id="oddsPct"></p>
+      <label for="igUrl">Instagram profile link</label>
+      <input id="igUrl" placeholder="https://www.instagram.com/your_handle">
+      <label for="igHandle">Instagram handle shown on button</label>
+      <input id="igHandle" placeholder="@your_handle">
+      <div class="tools"><button class="btn" id="saveSet">Save settings</button></div>
+      <p class="note" id="setOut"></p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <h2>Leads</h2>
+    <div class="tools" style="margin:0 0 12px"><button class="btn" id="dlXlsx">Export Excel (.xlsx)</button><button class="btn t" id="dlCsv">Export CSV</button><span class="note" id="dlMsg" style="align-self:center"></span></div>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Name</th><th>Mobile</th><th>Prize</th><th>Company</th><th>Designation</th><th>Destination</th><th>Code</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
